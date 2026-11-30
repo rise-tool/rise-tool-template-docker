@@ -14,7 +14,7 @@ services:
     #
     # 容器名称
     #
-    container_name: ${CONTAINER_NAME:-rise-service-default}
+    container_name: ${CONTAINER_NAME}
 
     #
     # 重启策略
@@ -37,8 +37,14 @@ services:
     #
     volumes:
       - type: bind
-        source: ${VOLUMES_TEST_PATH:-./volumes}
-        target: /etc/test
+        source: ${VOLUMES_BIN_PATH}
+        target: /workspace/bin
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ${VOLUMES_ETC_PATH}
+        target: /workspace/etc
         read_only: true
         bind:
           create_host_path: false
