@@ -38,27 +38,27 @@ sudo -E bash scripts/build.sh
 
 ```bash
 #
-# 例如：要启动 rise-service-test-1 实例
+# 例如：要启动 rise-service-template-test1 实例
 #
-sudo bash scripts/start.sh --label 1
+sudo bash scripts/start.sh --label test1
 ```
 
 ### 3. 关闭服务
 
 ```bash
 #
-# 例如：要关闭 rise-service-test-1 实例
+# 例如：要关闭 rise-service-template-test1 实例
 #
-sudo bash scripts/close.sh --label 1
+sudo bash scripts/close.sh --label test1
 ```
 
 ### 4. 重启服务
 
 ```bash
 #
-# 例如：要重启 rise-service-test-1 实例
+# 例如：要重启 rise-service-template-test1 实例
 #
-sudo bash scripts/rerun.sh --label 1
+sudo bash scripts/rerun.sh --label test1
 ```
 
 ### 5. 清理项目
