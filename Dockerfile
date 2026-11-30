@@ -4,26 +4,27 @@
 FROM rockylinux:9-minimal
 
 #
-# 安装服务依赖
+# 安装基础环境（Node.js 24 LTS）
 #
-RUN microdnf install -y epel-release \
-    && microdnf clean all
+RUN microdnf module enable nodejs:24 -y && \
+    microdnf install -y --nodocs nodejs && \
+    microdnf clean all
 
 #
-# 设置安全凭证
+# 设置工作目录
 #
-ARG TEST_SERVER_USER
-ARG TEST_SERVER_PASS
-RUN set -eu; \
-    test -n "$TEST_SERVER_USER"; \
-    test -n "$TEST_SERVER_PASS"; \
-    umask 077; \
-    mkdir -p /tmp/test; \
-    printf 'username=%s\npassword=%s\n' "$TEST_SERVER_USER" "$TEST_SERVER_PASS" > /tmp/test/server-auth.conf
+WORKDIR /workspace
+
+#
+# 部署应用服务
+#
+COPY app package.json pnpm-lock.yaml /workspace/run/
+RUN npm install -g pnpm && \
+    cd /workspace/run && \
+    pnpm install
 
 #
 # 设置启动脚本
 #
-COPY ./bin/test.sh /usr/local/bin/
-RUN chmod 0755 /usr/local/bin/test.sh
-ENTRYPOINT ["/usr/local/bin/test.sh"]
+RUN chmod 0755 /workspace/bin/entrypoint.sh
+ENTRYPOINT ["/workspace/bin/entrypoint.sh"]
