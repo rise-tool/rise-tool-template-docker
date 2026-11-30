@@ -4,14 +4,7 @@
 
 ## Configuration
 
-### 1. 环境变量
-
-|变量名称|变量含义|是否必须|默认值|可选值|
-|:-:|:-:|:-:|:-:|:-:|
-|TEST_SERVER_USER|test 服务 username|是|——|——|
-|TEST_SERVER_PASS|test 服务 password|是|——|——|
-
-### 2. 命令参数
+### 1. 命令参数
 
 |参数名称|参数含义|是否必须|默认值|可选值|
 |:-:|:-:|:-:|:-:|:-:|
@@ -23,15 +16,9 @@
 
 ```bash
 #
-# 设置环境变量
-#
-export TEST_SERVER_USER=NathanCong
-export TEST_SERVER_PASS=12345678
-
-#
 # 执行项目构建
 #
-sudo -E bash scripts/build.sh
+sudo bash scripts/build.sh
 ```
 
 ### 2. 启动服务

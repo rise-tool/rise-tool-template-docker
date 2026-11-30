@@ -18,7 +18,8 @@ WORKDIR /workspace
 #
 # 部署应用服务
 #
-COPY app package.json pnpm-lock.yaml /workspace/run/
+COPY app/ /workspace/run/app/
+COPY package.json pnpm-lock.yaml /workspace/run/
 RUN npm install -g pnpm && \
     cd /workspace/run && \
     pnpm install
@@ -26,5 +27,4 @@ RUN npm install -g pnpm && \
 #
 # 设置启动脚本
 #
-RUN chmod 0755 /workspace/bin/entrypoint.sh
 ENTRYPOINT ["/workspace/bin/entrypoint.sh"]
