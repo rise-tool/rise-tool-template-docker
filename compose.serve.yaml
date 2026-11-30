@@ -65,6 +65,6 @@ services:
 #
 secrets:
   server_username:
-    file: ./secrets/server_username.txt
+    file: "${SECRETS_DIR_PATH}/server_username.txt"
   server_password:
-    file: ./secrets/server_password.txt
+    file: "${SECRETS_DIR_PATH}/server_password.txt"

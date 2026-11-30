@@ -27,7 +27,9 @@ sudo bash scripts/build.sh
 #
 # 设置密钥
 #
-echo "xxx" > secrets/test1/server_username.txt
+umask 077 && \
+mkdir -p secrets/test1 && \
+echo "xxx" > secrets/test1/server_username.txt && \
 echo "xxx" > secrets/test1/server_password.txt
 
 #
