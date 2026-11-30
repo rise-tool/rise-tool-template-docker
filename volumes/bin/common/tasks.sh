@@ -8,7 +8,7 @@
 #
 # 定义路径
 #
-# SEC_PATH  密钥文件路径
+# SEC_PATH  密钥目录路径
 # TPL_PATH  配置模板路径
 # OUT_PATH  配置渲染路径
 #
