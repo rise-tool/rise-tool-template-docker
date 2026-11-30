@@ -131,7 +131,9 @@ task_exec_compose_clean_containers() {
     # 拼接 Docker Compose 实例名称（项目名称）
     instance_name="${COMPOSE_INSTANCE_NAME}-$(basename "$env_file_path" .env)"
     # 获取指定 Docker 容器 ID
-    container_ids="$(docker container ls -aq --filter "label=com.docker.compose.project=$instance_name")"
+    container_ids="$(
+      docker container ls -aq --filter "label=com.docker.compose.project=$instance_name"
+    )"
     # Docker 容器 ID 不存在，跳过清理
     [[ -n "$container_ids" ]] || continue
     # 关闭实例服务，执行清理
