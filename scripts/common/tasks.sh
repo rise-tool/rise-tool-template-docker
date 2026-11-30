@@ -16,10 +16,12 @@ COMPOSE_SERVE_YAML_PATH="${PROJECT_ROOT_PATH}/compose.serve.yaml"
 #
 # 公共变量
 #
+# COMPOSE_INSTANCE_PREF  Docker Compose 实例名称前缀
 # COMPOSE_INSTANCE_NAME  Docker Compose 实例名称（项目名称）
 # COMPOSE_ENV_FILE_PATH  Docker Compose 实例 env 文件路径
 #
-COMPOSE_INSTANCE_NAME="rise-service-template"
+COMPOSE_INSTANCE_PREF="rise-service-template"
+COMPOSE_INSTANCE_NAME=""
 COMPOSE_ENV_FILE_PATH=""
 
 #
@@ -51,7 +53,7 @@ task_parse_command_args() {
   # 校验命令参数是否为空
   util_check_not_empty "arg" "--label" "$label"
   # 更新 Docker Compose 实例名称（项目名称）
-  COMPOSE_INSTANCE_NAME="${COMPOSE_INSTANCE_NAME}-${label}"
+  COMPOSE_INSTANCE_NAME="${COMPOSE_INSTANCE_PREF}-${label}"
   # 更新 Docker Compose 实例 env 文件路径
   COMPOSE_ENV_FILE_PATH="${PROJECT_ENVS_PATH}/${label}.env"
   # 校验环境变量文件路径
@@ -126,7 +128,7 @@ task_exec_compose_clean_containers() {
     # env 文件不存在，跳过清理
     [[ -f "$env_file_path" ]] || continue
     # 拼接 Docker Compose 实例名称（项目名称）
-    instance_name="${COMPOSE_INSTANCE_NAME}-$(basename "$env_file_path" .env)"
+    instance_name="${COMPOSE_INSTANCE_PREF}-$(basename "$env_file_path" .env)"
     # 获取指定 Docker 容器 ID
     container_ids="$(
       docker container ls -aq --filter "label=com.docker.compose.project=$instance_name"
