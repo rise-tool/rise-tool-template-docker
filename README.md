@@ -25,6 +25,12 @@ sudo bash scripts/build.sh
 
 ```bash
 #
+# 设置密钥
+#
+echo "xxx" > secrets/server_username.txt
+echo "xxx" > secrets/server_password.txt
+
+#
 # 例如：要启动 rise-service-template-test1 实例
 #
 sudo bash scripts/start.sh --label test1
@@ -42,6 +48,12 @@ sudo bash scripts/close.sh --label test1
 ### 4. 重启服务
 
 ```bash
+#
+# 设置密钥
+#
+echo "xxx" > secrets/server_username.txt
+echo "xxx" > secrets/server_password.txt
+
 #
 # 例如：要重启 rise-service-template-test1 实例
 #
