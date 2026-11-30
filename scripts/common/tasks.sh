@@ -41,7 +41,7 @@ task_parse_command_args() {
     local arg_val="${2:-}"
     case "$arg_key" in
       --label)
-        util_check_not_empty "arg" "$arg_key" "$arg_val"
+        util_check_not_empty "$arg_key" "$arg_val"
         label="${arg_val,,}"
         shift 2
         ;;
@@ -51,7 +51,7 @@ task_parse_command_args() {
     esac
   done
   # 校验命令参数是否为空
-  util_check_not_empty "arg" "--label" "$label"
+  util_check_not_empty "--label" "$label"
   # 更新 Docker Compose 实例名称（项目名称）
   COMPOSE_INSTANCE_NAME="${COMPOSE_INSTANCE_PREF}-${label}"
   # 更新 Docker Compose 实例 env 文件路径
