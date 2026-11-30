@@ -60,13 +60,8 @@ task_parse_command_args() {
 # 任务函数 - 执行项目构建
 #
 task_exec_compose_build() {
-  # 校验环境变量是否为空
-  util_check_not_empty "env" "TEST_SERVER_USER" "${TEST_SERVER_USER:-}"
-  util_check_not_empty "env" "TEST_SERVER_PASS" "${TEST_SERVER_PASS:-}"
   # 执行项目构建
-  docker compose -f "$COMPOSE_YAML_PATH" build \
-    --build-arg TEST_SERVER_USER="${TEST_SERVER_USER}" \
-    --build-arg TEST_SERVER_PASS="${TEST_SERVER_PASS}"
+  docker compose -f "$COMPOSE_YAML_PATH" build
 }
 
 #

@@ -4,6 +4,12 @@
 FROM rockylinux:9-minimal
 
 #
+# 安装系统依赖
+#
+RUN microdnf install -y gettext && \
+    microdnf clean all
+
+#
 # 安装基础环境（Node.js 24 LTS）
 #
 RUN microdnf module enable nodejs:24 -y && \
@@ -27,4 +33,4 @@ RUN npm install -g pnpm && \
 #
 # 设置启动脚本
 #
-ENTRYPOINT ["/workspace/bin/entrypoint.sh"]
+ENTRYPOINT ["/bin/sh", "/workspace/bin/entrypoint.sh"]

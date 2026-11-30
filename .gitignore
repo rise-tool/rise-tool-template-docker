@@ -9,6 +9,11 @@ etc
 node_modules
 
 #
-# 保留：volumes 目录下所有内容
+# 忽略：secrets 目录下的所有内容
+#
+secrets/*
+
+#
+# 保留：volumes 目录下的所有内容
 #
 !volumes/*

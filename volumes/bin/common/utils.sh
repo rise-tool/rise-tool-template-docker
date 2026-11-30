@@ -29,5 +29,16 @@ util_check_file_exists() {
   # 定义内部变量
   local file_path="${1:-}"
   # 校验文件是否存在
-  [ -f "$file_path" ] || util_throw_error "指定文件 $file_path 不存在！"
+  [ -f "$file_path" ] || util_throw_error "文件 $file_path 不存在！"
+}
+
+#
+# 工具函数 - 校验参数是否为空
+#
+util_check_not_empty() {
+  # 定义内部变量
+  local key="${1:-}"
+  local val="${2:-}"
+  # 校验参数是否为空
+  [ -n "$val" ] || util_throw_error "参数 $key 不能为空！"
 }

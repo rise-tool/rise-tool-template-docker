@@ -1,5 +1,5 @@
 #
-# Docker Compose 配置
+# Docker Compose Services 配置
 #
 services:
   rise-tool-template-docker:
@@ -10,6 +10,10 @@ services:
       context: .
       dockerfile: Dockerfile
     image: rise-tool-template-docker:v1.0.0
+
+    secrets:
+      - server_username
+      - server_password
 
     #
     # 容器名称
@@ -43,8 +47,8 @@ services:
         bind:
           create_host_path: false
       - type: bind
-        source: ${VOLUMES_ETC_PATH}
-        target: /workspace/etc
+        source: ${VOLUMES_ETC_PATH}/app.config.json
+        target: /workspace/run/etc/app.config.json
         read_only: true
         bind:
           create_host_path: false
@@ -54,3 +58,11 @@ services:
         read_only: true
         bind:
           create_host_path: false
+#
+# Docker Compose Secrets 配置
+#
+secrets:
+  server_username:
+    file: ./secrets/server_username.txt
+  server_password:
+    file: ./secrets/server_password.txt
