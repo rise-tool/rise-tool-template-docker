@@ -4,13 +4,15 @@
 services:
   rise-tool-template-docker:
     #
-    # 镜像构建
+    # 合并配置
     #
-    build:
-      context: .
-      dockerfile: Dockerfile
-    image: rise-tool-template-docker:v1.0.0
+    extends:
+      file: ./compose.build.yaml
+      service: rise-tool-template-docker
 
+    #
+    # 密钥配置
+    #
     secrets:
       - server_username
       - server_password
@@ -41,7 +43,7 @@ services:
     #
     volumes:
       - type: bind
-        source: ${VOLUMES_BIN_PATH}
+        source: ./volumes/bin
         target: /workspace/bin
         read_only: true
         bind:

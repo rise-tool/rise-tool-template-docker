@@ -1,0 +1,10 @@
+#
+# Docker Compose Services 配置
+#
+services:
+  rise-tool-template-docker:
+    #
+    # 镜像构建
+    #
+    build: .
+    image: rise-tool-template-docker:v1.0.0

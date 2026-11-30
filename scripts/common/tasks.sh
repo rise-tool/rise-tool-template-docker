@@ -3,13 +3,15 @@
 #
 # 公共路径
 #
-# PROJECT_ROOT_PATH  项目 root 路径
-# PROJECT_ENVS_PATH  项目 envs 目录路径
-# COMPOSE_YAML_PATH  Docker Compose 配置文件路径
+# PROJECT_ROOT_PATH        项目 root 路径
+# PROJECT_ENVS_PATH        项目 envs 目录路径
+# COMPOSE_BUILD_YAML_PATH  Docker Compose 配置文件路径
+# COMPOSE_SERVE_YAML_PATH  Docker Compose 配置文件路径
 #
 PROJECT_ROOT_PATH="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/../.." && pwd)"
 PROJECT_ENVS_PATH="${PROJECT_ROOT_PATH}/envs"
-COMPOSE_YAML_PATH="${PROJECT_ROOT_PATH}/compose.yaml"
+COMPOSE_BUILD_YAML_PATH="${PROJECT_ROOT_PATH}/compose.build.yaml"
+COMPOSE_SERVE_YAML_PATH="${PROJECT_ROOT_PATH}/compose.serve.yaml"
 
 #
 # 公共变量
@@ -61,7 +63,7 @@ task_parse_command_args() {
 #
 task_exec_compose_build() {
   # 执行项目构建
-  docker compose -f "$COMPOSE_YAML_PATH" build
+  docker compose -f "$COMPOSE_BUILD_YAML_PATH" build
 }
 
 #
@@ -72,7 +74,7 @@ task_exec_compose_start() {
   task_parse_command_args "$@"
   # 执行服务启动
   docker compose \
-    -f "$COMPOSE_YAML_PATH" \
+    -f "$COMPOSE_SERVE_YAML_PATH" \
     -p "$COMPOSE_INSTANCE_NAME" \
     --env-file "$COMPOSE_ENV_FILE_PATH" \
     up -d --no-build
@@ -86,7 +88,7 @@ task_exec_compose_close() {
   task_parse_command_args "$@"
   # 执行服务关闭
   docker compose \
-    -f "$COMPOSE_YAML_PATH" \
+    -f "$COMPOSE_SERVE_YAML_PATH" \
     -p "$COMPOSE_INSTANCE_NAME" \
     --env-file "$COMPOSE_ENV_FILE_PATH" \
     stop
@@ -101,7 +103,7 @@ task_exec_compose_rerun() {
   # 定义内部变量
   local compose=(
     docker compose \
-      -f "$COMPOSE_YAML_PATH" \
+      -f "$COMPOSE_SERVE_YAML_PATH" \
       -p "$COMPOSE_INSTANCE_NAME" \
       --env-file "$COMPOSE_ENV_FILE_PATH"
   )
@@ -119,7 +121,7 @@ task_exec_compose_clean_containers() {
   local env_file_path
   local instance_name
   local container_ids
-  # 关闭并清理所有 Docker 容器
+  # 循环所有 env 文件
   for env_file_path in "$PROJECT_ENVS_PATH"/*.env; do
     # env 文件不存在，跳过清理
     [[ -f "$env_file_path" ]] || continue
@@ -133,7 +135,7 @@ task_exec_compose_clean_containers() {
     [[ -n "$container_ids" ]] || continue
     # 关闭实例服务，执行清理
     docker compose \
-      -f "$COMPOSE_YAML_PATH" \
+      -f "$COMPOSE_SERVE_YAML_PATH" \
       -p "$instance_name" \
       --env-file "$env_file_path" \
       down --remove-orphans
@@ -149,13 +151,17 @@ task_exec_compose_clean_images() {
   local image_ref
   local image_ids
   # 获取所有 Docker 镜像列表
-  image_all="$(docker compose -f "$COMPOSE_YAML_PATH" config --images | sort -u)"
+  image_all="$(
+    docker compose -f "$COMPOSE_BUILD_YAML_PATH" config --images | sort -u
+  )"
   # 清理所有 Docker 镜像
   while IFS= read -r image_ref; do
     # Docker 镜像 ref 不存在，跳过清理
     [[ -n "$image_ref" ]] || continue
     # 查询 Docker 镜像 ID
-    image_ids="$(docker image ls --quiet --filter "reference=$image_ref")"
+    image_ids="$(
+      docker image ls --quiet --filter "reference=$image_ref"
+    )"
     # Docker 镜像 ID 不存在，跳过清理
     [[ -n "$image_ids" ]] || continue
     # 镜像存在，执行清理

@@ -25,7 +25,7 @@ task_start_app() {
   util_check_file_exists "$TPL_PATH"
   # 渲染模板文件
   umask 077
-  envsubst "$SERVER_USERNAME $SERVER_PASSWORD" < "$TPL_PATH" > "$OUT_PATH"
+  envsubst '$SERVER_USERNAME $SERVER_PASSWORD' < "$TPL_PATH" > "$OUT_PATH"
   # ???
   chmod 600 "$OUT_PATH"
   # ???
