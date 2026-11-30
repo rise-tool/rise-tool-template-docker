@@ -9,7 +9,6 @@ const { SERVER_PORT, SERVER_TEXT } = config
 const { SERVER_USERNAME } = secret
 
 app.get('/', (c) => c.text(SERVER_TEXT))
-
 app.get('/user', (c) => c.text(`SERVER_USERNAME: ${SERVER_USERNAME}`))
 
 serve({ fetch: app.fetch, port: SERVER_PORT })

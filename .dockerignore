@@ -4,11 +4,6 @@
 **
 
 #
-# 保留：app 目录
-#
-!app
-
-#
 # 保留：.dockerignore 文件
 #
 !.dockerignore
@@ -19,11 +14,8 @@
 !Dockerfile
 
 #
-# 保留：package.json 文件
+# 保留：app 目录、package.json 文件、pnpm-lock.yaml 文件
 #
+!app
 !package.json
-
-#
-# 保留：pnpm-lock.yaml 文件
-#
 !pnpm-lock.yaml
