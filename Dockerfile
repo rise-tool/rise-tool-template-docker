@@ -27,8 +27,3 @@ RUN set -eu; \
 COPY ./bin/test.sh /usr/local/bin/
 RUN chmod 0755 /usr/local/bin/test.sh
 ENTRYPOINT ["/usr/local/bin/test.sh"]
-
-#
-# 指定启动参数
-#
-CMD []
