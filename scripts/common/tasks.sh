@@ -5,8 +5,8 @@
 #
 # PROJECT_ROOT_PATH        项目 root 路径
 # PROJECT_ENVS_PATH        项目 envs 目录路径
-# COMPOSE_BUILD_YAML_PATH  Docker Compose 配置文件路径
-# COMPOSE_SERVE_YAML_PATH  Docker Compose 配置文件路径
+# COMPOSE_BUILD_YAML_PATH  Docker Compose 镜像构建配置文件路径
+# COMPOSE_SERVE_YAML_PATH  Docker Compose 实例运行配置文件路径
 #
 PROJECT_ROOT_PATH="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/../.." && pwd)"
 PROJECT_ENVS_PATH="${PROJECT_ROOT_PATH}/envs"
@@ -129,7 +129,7 @@ task_exec_compose_clean_containers() {
     [[ -f "$env_file_path" ]] || continue
     # 拼接 Docker Compose 实例名称（项目名称）
     instance_name="${COMPOSE_INSTANCE_PREF}-$(basename "$env_file_path" .env)"
-    # 获取指定 Docker 容器 ID
+    # 按 Compose 项目标签查询该实例的全部容器 ID（含已停止容器）
     container_ids="$(
       docker container ls -aq --filter "label=com.docker.compose.project=$instance_name"
     )"
@@ -152,11 +152,11 @@ task_exec_compose_clean_images() {
   local image_all
   local image_ref
   local image_ids
-  # 获取所有 Docker 镜像列表
+  # 获取构建配置声明的镜像引用并去重
   image_all="$(
     docker compose -f "$COMPOSE_BUILD_YAML_PATH" config --images | sort -u
   )"
-  # 清理所有 Docker 镜像
+  # 逐个删除本机存在的项目镜像
   while IFS= read -r image_ref; do
     # Docker 镜像 ref 不存在，跳过清理
     [[ -n "$image_ref" ]] || continue
