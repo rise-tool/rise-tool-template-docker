@@ -8,7 +8,7 @@ set -eu
 #
 # 加载任务函数
 #
-source "/workspace/bin/common/tasks.sh"
+. "/workspace/bin/common/tasks.sh"
 
 #
 # 启动应用服务
