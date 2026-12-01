@@ -1,0 +1,21 @@
+{
+  "name": "rise-tool-template-docker",
+  "version": "1.0.0",
+  "description": "这是一个 Docker Compose 通用服务的项目模板",
+  "scripts": {
+    "start": "node app/main.js"
+  },
+  "devEngines": {
+    "packageManager": {
+      "name": "pnpm",
+      "version": "12.23.0",
+      "onFail": "download"
+    }
+  },
+  "packageManager": "pnpm@12.23.0",
+  "type": "module",
+  "dependencies": {
+    "@hono/node-server": "^2.1.11",
+    "hono": "^4.13.23"
+  }
+}

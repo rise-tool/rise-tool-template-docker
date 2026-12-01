@@ -4,14 +4,7 @@
 
 ## Configuration
 
-### 1. 环境变量
-
-|变量名称|变量含义|是否必须|默认值|可选值|
-|:-:|:-:|:-:|:-:|:-:|
-|TEST_SERVER_USER|test 服务 username|是|——|——|
-|TEST_SERVER_PASS|test 服务 password|是|——|——|
-
-### 2. 命令参数
+### 1. 命令参数
 
 |参数名称|参数含义|是否必须|默认值|可选值|
 |:-:|:-:|:-:|:-:|:-:|
@@ -23,42 +16,44 @@
 
 ```bash
 #
-# 设置环境变量
-#
-export TEST_SERVER_USER=NathanCong
-export TEST_SERVER_PASS=12345678
-
-#
 # 执行项目构建
 #
-sudo -E bash scripts/build.sh
+sudo bash scripts/build.sh
 ```
 
 ### 2. 启动服务
 
 ```bash
 #
-# 例如：要启动 rise-service-test-1 实例
+# 设置密钥
 #
-sudo bash scripts/start.sh --label 1
+umask 077 && \
+mkdir -p secrets/test1 && \
+echo "xxx" > secrets/test1/server_username.txt && \
+echo "xxx" > secrets/test1/server_password.txt
+
+#
+# 例如：要启动 rise-service-template-test1 实例
+#
+sudo bash scripts/start.sh --label test1
 ```
 
 ### 3. 关闭服务
 
 ```bash
 #
-# 例如：要关闭 rise-service-test-1 实例
+# 例如：要关闭 rise-service-template-test1 实例
 #
-sudo bash scripts/close.sh --label 1
+sudo bash scripts/close.sh --label test1
 ```
 
 ### 4. 重启服务
 
 ```bash
 #
-# 例如：要重启 rise-service-test-1 实例
+# 例如：要重启 rise-service-template-test1 实例
 #
-sudo bash scripts/rerun.sh --label 1
+sudo bash scripts/rerun.sh --label test1
 ```
 
 ### 5. 清理项目

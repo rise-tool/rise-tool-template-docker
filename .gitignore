@@ -1,0 +1,19 @@
+#
+# 忽略：etc 目录
+#
+etc
+
+#
+# 忽略：node_modules 目录
+#
+node_modules
+
+#
+# 忽略：secrets 目录下的所有内容
+#
+secrets/*
+
+#
+# 保留：volumes 目录下的所有内容
+#
+!volumes/*

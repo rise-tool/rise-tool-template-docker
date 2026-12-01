@@ -1,0 +1,71 @@
+#
+# Docker Compose Services 配置
+#
+services:
+  rise-tool-template-docker:
+    #
+    # 合并配置
+    #
+    extends:
+      file: ./compose.build.yaml
+      service: rise-tool-template-docker
+
+    #
+    # 容器名称
+    #
+    container_name: ${CONTAINER_NAME}
+
+    #
+    # 重启策略
+    #
+    restart: "no"
+
+    #
+    # 环境变量
+    #
+    # environment:
+
+    #
+    # 网络设置
+    #
+    network_mode: host
+    # ports:
+
+    #
+    # 存储挂载
+    #
+    volumes:
+      - type: bind
+        source: ./volumes/bin
+        target: /workspace/bin
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ${VOLUMES_ETC_PATH}/app.config.json
+        target: /workspace/run/etc/app.config.json
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ${VOLUMES_TMP_PATH}
+        target: /workspace/tmp
+        read_only: true
+        bind:
+          create_host_path: false
+
+    #
+    # 密钥配置
+    #
+    secrets:
+      - server_username
+      - server_password
+
+#
+# Docker Compose Secrets 配置
+#
+secrets:
+  server_username:
+    file: "${SECRETS_DIR_PATH}/server_username.txt"
+  server_password:
+    file: "${SECRETS_DIR_PATH}/server_password.txt"
