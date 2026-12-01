@@ -23,7 +23,7 @@ WORKDIR /workspace/run
 # 安装服务依赖
 #
 COPY package.json pnpm-lock.yaml ./
-RUN npm install --global pnpm && \
+RUN npm install -g pnpm --allow-scripts=pnpm && \
     pnpm install --frozen-lockfile
 
 #

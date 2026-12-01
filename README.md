@@ -25,7 +25,9 @@ sudo bash scripts/build.sh
 
 ```bash
 #
-# 设置密钥
+# 例如：要启动 rise-service-template-test1 实例
+#
+# 第一步：设置密钥
 #
 umask 077 && \
 mkdir -p secrets/test1 && \
@@ -33,7 +35,7 @@ echo "xxx" > secrets/test1/server_username.txt && \
 echo "xxx" > secrets/test1/server_password.txt
 
 #
-# 例如：要启动 rise-service-template-test1 实例
+# 第二步：启动服务
 #
 sudo bash scripts/start.sh --label test1
 ```
