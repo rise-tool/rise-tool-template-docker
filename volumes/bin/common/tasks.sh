@@ -24,12 +24,12 @@ task_start_app() {
   SERVER_USERNAME=$(cat "$SEC_PATH/server_username")
   SERVER_PASSWORD=$(cat "$SEC_PATH/server_password")
   # 校验参数是否为空
-  util_check_not_empty "SERVER_USERNAME" "$SERVER_USERNAME"
-  util_check_not_empty "SERVER_PASSWORD" "$SERVER_PASSWORD"
+  util_require_nonempty "SERVER_USERNAME" "$SERVER_USERNAME"
+  util_require_nonempty "SERVER_PASSWORD" "$SERVER_PASSWORD"
   # 导出变量，供 envsubst 渲染模板
   export SERVER_USERNAME SERVER_PASSWORD
   # 校验模板文件是否存在
-  util_check_file_exists "$TPL_PATH"
+  util_require_file "$TPL_PATH"
   # 渲染模板文件
   umask 077
   envsubst '$SERVER_USERNAME $SERVER_PASSWORD' < "$TPL_PATH" > "$OUT_PATH"
