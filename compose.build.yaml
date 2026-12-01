@@ -6,5 +6,7 @@ services:
     #
     # 镜像构建
     #
-    build: .
+    build:
+      context: .
+      network: host
     image: rise-tool-template-docker:v1.0.0
