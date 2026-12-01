@@ -13,7 +13,7 @@
 # OUT_PATH  配置渲染路径
 #
 SEC_PATH="/run/secrets"
-TPL_PATH="/workspace/tmp/app.secret.template.json"
+TPL_PATH="/workspace/run/etc/app.secret.json.template"
 OUT_PATH="/workspace/run/etc/app.secret.json"
 
 #

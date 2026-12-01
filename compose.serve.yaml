@@ -42,15 +42,9 @@ services:
         bind:
           create_host_path: false
       - type: bind
-        source: ${VOLUMES_ETC_PATH}/app.config.json
-        target: /workspace/run/etc/app.config.json
-        read_only: true
-        bind:
-          create_host_path: false
-      - type: bind
-        source: ${VOLUMES_TMP_PATH}
-        target: /workspace/tmp
-        read_only: true
+        source: ${VOLUMES_ETC_PATH}
+        target: /workspace/run/etc
+        read_only: false
         bind:
           create_host_path: false
 
