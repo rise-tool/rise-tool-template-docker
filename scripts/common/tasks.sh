@@ -41,23 +41,23 @@ task_parse_command_args() {
     local arg_val="${2:-}"
     case "$arg_key" in
       --label)
-        util_check_not_empty "$arg_key" "$arg_val"
+        util_require_nonempty "$arg_key" "$arg_val"
         label="${arg_val,,}"
         shift 2
         ;;
       *)
-        util_throw_error "命令参数 $arg_key 不支持！"
+        util_throw_error "参数 $arg_key 不支持！"
         ;;
     esac
   done
   # 校验命令参数是否为空
-  util_check_not_empty "--label" "$label"
+  util_require_nonempty "--label" "$label"
   # 更新 Docker Compose 实例名称（项目名称）
   COMPOSE_INSTANCE_NAME="${COMPOSE_INSTANCE_PREF}-${label}"
   # 更新 Docker Compose 实例 env 文件路径
   COMPOSE_ENV_FILE_PATH="${PROJECT_ENVS_PATH}/${label}.env"
   # 校验环境变量文件路径
-  util_check_file_exists "$COMPOSE_ENV_FILE_PATH"
+  util_require_file "$COMPOSE_ENV_FILE_PATH"
 }
 
 #
