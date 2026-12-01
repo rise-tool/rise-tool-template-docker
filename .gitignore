@@ -22,3 +22,8 @@ secrets/*
 # 保留：volumes 目录下的所有内容
 #
 !volumes/*
+
+#
+# 忽略：volumes 目录下的所有 app.secret.json 文件
+#
+volumes/**/app.secret.json
