@@ -6,12 +6,12 @@
 # PROJECT_ROOT_PATH        项目 root 路径
 # PROJECT_ENVS_PATH        项目 envs 目录路径
 # COMPOSE_BUILD_YAML_PATH  Docker Compose 镜像构建配置文件路径
-# COMPOSE_SERVE_YAML_PATH  Docker Compose 实例运行配置文件路径
+# COMPOSE_ENTRY_YAML_PATH  Docker Compose 实例运行配置文件路径
 #
 PROJECT_ROOT_PATH="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/../.." && pwd)"
 PROJECT_ENVS_PATH="${PROJECT_ROOT_PATH}/envs"
 COMPOSE_BUILD_YAML_PATH="${PROJECT_ROOT_PATH}/compose.build.yaml"
-COMPOSE_SERVE_YAML_PATH="${PROJECT_ROOT_PATH}/compose.serve.yaml"
+COMPOSE_ENTRY_YAML_PATH="${PROJECT_ROOT_PATH}/compose.serve.yaml"
 
 #
 # 公共变量
@@ -76,7 +76,7 @@ task_exec_compose_start() {
   task_parse_command_args "$@"
   # 执行服务启动
   docker compose \
-    -f "$COMPOSE_SERVE_YAML_PATH" \
+    -f "$COMPOSE_ENTRY_YAML_PATH" \
     -p "$COMPOSE_INSTANCE_NAME" \
     --env-file "$COMPOSE_ENV_FILE_PATH" \
     up -d --no-build
@@ -90,7 +90,7 @@ task_exec_compose_close() {
   task_parse_command_args "$@"
   # 执行服务关闭
   docker compose \
-    -f "$COMPOSE_SERVE_YAML_PATH" \
+    -f "$COMPOSE_ENTRY_YAML_PATH" \
     -p "$COMPOSE_INSTANCE_NAME" \
     --env-file "$COMPOSE_ENV_FILE_PATH" \
     stop
@@ -105,7 +105,7 @@ task_exec_compose_rerun() {
   # 定义内部变量
   local compose=(
     docker compose \
-      -f "$COMPOSE_SERVE_YAML_PATH" \
+      -f "$COMPOSE_ENTRY_YAML_PATH" \
       -p "$COMPOSE_INSTANCE_NAME" \
       --env-file "$COMPOSE_ENV_FILE_PATH"
   )
@@ -137,7 +137,7 @@ task_exec_compose_clean_containers() {
     [[ -n "$container_ids" ]] || continue
     # 关闭实例服务，执行清理
     docker compose \
-      -f "$COMPOSE_SERVE_YAML_PATH" \
+      -f "$COMPOSE_ENTRY_YAML_PATH" \
       -p "$instance_name" \
       --env-file "$env_file_path" \
       down --remove-orphans
