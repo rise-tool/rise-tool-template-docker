@@ -14,6 +14,11 @@ node_modules
 secrets/*
 
 #
+# 保留：secrets 目录下的 .gitkeep 文件
+#
+!secrets/.gitkeep
+
+#
 # 保留：volumes 目录下的所有内容
 #
 !volumes/*

@@ -27,7 +27,7 @@ sudo bash scripts/build.sh
 #
 # 例如：要启动 rise-service-template-test1 实例
 #
-# 第一步：设置密钥
+# 第一步：设置密钥（如果已经设置，可跳过）
 #
 umask 077 && \
 mkdir -p secrets/test1 && \
