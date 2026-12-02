@@ -2,23 +2,9 @@
 
 这是一个 Docker Compose 通用服务的项目模板
 
-## Configuration
-
-### 1. 环境变量
-
-|变量名称|变量含义|默认值|可选值|
-|:-:|:-:|:-:|:-:|
-|——|——|——|——|
-
-### 2. 命令参数
-
-|参数名称|参数含义|默认值|可选值|
-|:-:|:-:|:-:|:-:|
-|--label|目标实例标签（启动、关闭、重启时必填）|——|——|
-
 ## Usage
 
-### 1. 构建项目
+### 项目构建
 
 ```bash
 #
@@ -27,7 +13,15 @@
 sudo bash scripts/build.sh
 ```
 
-### 2. 启动服务
+### 服务管理
+
+#### 命令参数
+
+|参数名称|参数含义|是否必须|默认值|可选值|
+|:-:|:-:|:-:|:-:|:-:|
+|--label|目标实例标签|是|——|test1, test2|
+
+#### 服务启动
 
 ```bash
 #
@@ -46,7 +40,7 @@ echo "xxx" > secrets/test1/server_password.txt
 sudo bash scripts/start.sh --label test1
 ```
 
-### 3. 关闭服务
+#### 服务关闭
 
 ```bash
 #
@@ -55,7 +49,7 @@ sudo bash scripts/start.sh --label test1
 sudo bash scripts/close.sh --label test1
 ```
 
-### 4. 重启服务
+#### 服务重启
 
 ```bash
 #
@@ -64,7 +58,7 @@ sudo bash scripts/close.sh --label test1
 sudo bash scripts/rerun.sh --label test1
 ```
 
-### 5. 清理项目
+### 项目清理
 
 ```bash
 #
@@ -75,13 +69,14 @@ sudo bash scripts/clean.sh
 
 ## Development
 
-### 1. 版本管理
+### 版本管理
 
 ```bash
 #
 # 创建版本分支
 #
 git checkout main
+git pull
 git checkout -b version/v1.0.0
 git push origin version/v1.0.0
 
